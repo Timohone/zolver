@@ -1,0 +1,9 @@
+numpy
+scipy
+opencv-python
+matplotlib
+PyQt5
+numba
+Flask
+Flask-CORS
+Werkzeug

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zolver - Puzzle Solver</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>Zolver</h1>
+                <p class="tagline">Puzzle Solver</p>
+            </div>
+        </header>
+
+        <main>
+            <section id="upload-section" class="card">
+                <h2>Upload Your Puzzle</h2>
+                <p class="description">
+                    Upload an image of a puzzle (computer-generated or real photograph). 
+                    PuzzleSolver will automatically detect pieces and solve the puzzle.
+                </p>
+                <div class="tips-box">
+                    <strong>💡 Tips for best results:</strong>
+                    <ul>
+                        <li>Use computer-generated puzzles with clear piece separation</li>
+                        <li>For real puzzle photos: use a plain background (preferably green) and enable the green screen option</li>
+                        <li>Ensure good lighting and contrast</li>
+                        <li>Image should contain at least 4-5 puzzle pieces</li>
+                    </ul>
+                </div>
+                
+                <div class="upload-area" id="drop-zone">
+                    <div class="upload-icon">📁</div>
+                    <p>Drag & drop your puzzle image here</p>
+                    <p class="or-text">or</p>
+                    <label for="file-input" class="btn btn-primary">Choose File</label>
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                </div>
+
+                <div class="options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="green-screen-checkbox">
+                        <span>Enable green background removal (for real puzzle photos)</span>
+                    </label>
+                </div>
+                
+                <div class="sample-images">
+                    <p><strong>Or try one of our sample puzzles:</strong></p>
+                    <div class="sample-grid">
+                        <button class="sample-btn" data-sample="van-gogh.png">Van Gogh</button>
+                        <button class="sample-btn" data-sample="craies_32.png">Crayons (32 pieces)</button>
+                        <button class="sample-btn" data-sample="link_50.png">Link (50 pieces)</button>
+                    </div>
+                </div>
+
+                <div id="file-info" class="file-info" style="display: none;">
+                    <div class="file-preview">
+                        <img id="preview-image" src="" alt="Preview">
+                    </div>
+                    <div class="file-details">
+                        <p><strong>File:</strong> <span id="file-name"></span></p>
+                        <p><strong>Size:</strong> <span id="file-size"></span></p>
+                    </div>
+                    <button id="solve-btn" class="btn btn-success">Solve Puzzle</button>
+                </div>
+            </section>
+
+            <section id="progress-section" class="card" style="display: none;">
+                <h2>Solving Progress</h2>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                    <span class="progress-text" id="progress-text">0%</span>
+                </div>
+
+                <div class="status-info">
+                    <p><strong>Status:</strong> <span id="status-text">Initializing...</span></p>
+                    <p><strong>Session ID:</strong> <span id="session-id"></span></p>
+                </div>
+
+                <div class="logs-container">
+                    <h3>Processing Logs</h3>
+                    <div id="logs-output" class="logs-box"></div>
+                </div>
+            </section>
+
+            <section id="results-section" class="card" style="display: none;">
+                <h2>Results</h2>
+                
+                <div class="result-info">
+                    <p class="success-message">✓ Puzzle solved successfully!</p>
+                    <p><strong>Processing time:</strong> <span id="processing-time"></span></p>
+                </div>
+
+                <div class="image-viewer">
+                    <div class="image-controls">
+                        <button id="prev-btn" class="btn btn-secondary" disabled>← Previous</button>
+                        <span id="image-counter">1 / 1</span>
+                        <button id="next-btn" class="btn btn-secondary" disabled>Next →</button>
+                    </div>
+                    
+                    <div class="image-display">
+                        <img id="result-image" src="" alt="Result">
+                    </div>
+                    
+                    <div class="image-label">
+                        <p id="image-label-text">Final Result</p>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button id="download-btn" class="btn btn-primary">Download Result</button>
+                    <button id="download-json-btn" class="btn btn-success">Download Robot JSON</button>
+                    <button id="new-puzzle-btn" class="btn btn-secondary">Solve Another Puzzle</button>
+                </div>
+            </section>
+
+            <section id="error-section" class="card error-card" style="display: none;">
+                <h2>Error</h2>
+                <div class="error-content">
+                    <div class="error-icon">⚠️</div>
+                    <p id="error-message"></p>
+                </div>
+                <button id="retry-btn" class="btn btn-primary">Try Again</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>Zolver © 2025 | Puzzle Solving Technology</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
